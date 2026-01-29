@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+
+{% block title %}CINEMAWATCH Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Image Carousel Specific Styles */
+    .image-carousel {
+        width: 564px;
+        height: 317px;
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 2rem;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .carousel-image {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+        transition: opacity 1.5s ease-in-out;
+    }
+
+    .carousel-image.active {
+        opacity: 1;
+    }
+
+    .carousel-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+        padding: 1.5rem;
+        z-index: 2;
+    }
+
+    .carousel-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .carousel-subtitle {
+        color: #ccc;
+        font-size: 1rem;
+    }
+
+    .carousel-indicators {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px;
+        z-index: 3;
+    }
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+
+    .indicator.active {
+        background-color: #e50914;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <header class="dashboard-header">
+        <a href="{{ url_for('landingpage') }}" class="dashboard-logo">CINEMAWATCH</a>
+        <div style="display: flex; align-items: center; gap: 2rem;">
+            <a href="{{ url_for('landingpage') }}" class="back-to-landing">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            <div class="user-info">
+                <div class="user-avatar">{{ user_avatar }}</div>
+                <span>{{ username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <nav class="sidebar">
+            <div class="nav-section">
+                <div class="nav-title">Movies</div>
+                <ul class="nav-list">
+                    <li class="nav-item active" data-section="now-showing"><i class="fas fa-film"></i> NOW SHOWING</li>
+                    <li class="nav-item" data-section="to-be-released"><i class="fas fa-calendar-alt"></i> TO BE RELEASED</li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">Account</div>
+                <ul class="nav-list">
+                    <!-- FIXED: Profile link using url_for -->
+                    <li class="nav-item" onclick="location.href='{{ url_for('profile') }}'">
+                        <i class="fas fa-user"></i> PROFILE
+                    </li>
+                    <li class="nav-item" data-section="lists">
+                        <i class="fas fa-list"></i> LISTS/MOVIES
+                    </li>
+                    <li class="nav-item" data-section="favorites">
+                        <i class="fas fa-heart"></i> FAVORITES
+                    </li>
+                    <li class="nav-item" data-section="notifications">
+                        <i class="fas fa-bell"></i> NOTIFICATIONS
+                    </li>
+                    <li class="nav-item" data-section="history">
+                        <i class="fas fa-history"></i> HISTORY
+                    </li>
+                    <li class="nav-item" data-section="purchases">
+                        <i class="fas fa-shopping-bag"></i> PURCHASES
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <div class="nav-title">System</div>
+                <ul class="nav-list">
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i> SETTINGS
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <h1 class="content-title">Now Showing</h1>
+
+            <!-- Image Carousel -->
+            <div class="image-carousel">
+                <img src="https://images.unsplash.com/photo-1531259683007-016a7b628fc3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1467&q=80"
+                     alt="Action Movie Scene" class="carousel-image active">
+                <img src="https://images.unsplash.com/photo-1489599809516-9827b6d1cf13?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                     alt="Cinema Theater" class="carousel-image">
+                <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q"
+                     alt="Movie Collage" class="carousel-image">
+                <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+                     alt="Movie Reel" class="carousel-image">
+
+                <div class="carousel-caption">
+                    <div class="carousel-title">Latest Blockbusters</div>
+                    <div class="carousel-subtitle">Experience the hottest new releases in premium quality</div>
+                </div>
+
+                <div class="carousel-indicators">
+                    <div class="indicator active" data-index="0"></div>
+                    <div class="indicator" data-index="1"></div>
+                    <div class="indicator" data-index="2"></div>
+                    <div class="indicator" data-index="3"></div>
+                </div>
+            </div>
+
+            <!-- Dynamic Content Sections -->
+            <div id="content-sections">
+                <div class="section-content active" id="now-showing-section">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Popular This Week</h3>
+                            <p class="card-content">Check out what everyone is watching this week. Top 10 trending movies updated daily.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Your Watchlist</h3>
+                            <p class="card-content">You have 7 movies in your watchlist. 3 are available to watch now.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Continue Watching</h3>
+                            <p class="card-content">Pick up where you left off. Resume your last watched movie or series.</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Recommended For You</h3>
+                            <p class="card-content">Based on your viewing history, we've selected these titles just for you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section-content" id="to-be-released-section">
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Coming Soon</h3>
+                            <p class="card-content">Exciting new movies releasing next month. Mark your calendar!</p>
+                        </div>
+                        <div class="dashboard-card">
+                            <h3 class="card-title">Pre-order Available</h3>
+                            <p class="card-content">Secure your tickets for upcoming blockbusters before they sell out.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add other sections similarly -->
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    // Image Carousel Functionality
+    const images = document.querySelectorAll('.carousel-image');
+    const indicators = document.querySelectorAll('.indicator');
+    let currentIndex = 0;
+
+    function showImage(index) {
+        // Hide all images
+        images.forEach(img => img.classList.remove('active'));
+        indicators.forEach(ind => ind.classList.remove('active'));
+
+        // Show the selected image
+        images[index].classList.add('active');
+        indicators[index].classList.add('active');
+        currentIndex = index;
+    }
+
+    // Auto-rotate images every 5 seconds
+    function rotateImages() {
+        currentIndex = (currentIndex + 1) % images.length;
+        showImage(currentIndex);
+    }
+
+    // Set up auto-rotation
+    let carouselInterval = setInterval(rotateImages, 5000);
+
+    // Add click events to indicators
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+            clearInterval(carouselInterval);
+            showImage(index);
+            // Restart auto-rotation after manual selection
+            carouselInterval = setInterval(rotateImages, 5000);
+        });
+    });
+
+    // Navigation item click handling
+    const navItems = document.querySelectorAll('.nav-item');
+    const sectionContents = document.querySelectorAll('.section-content');
+
+    navItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Check if this is a profile link (has onclick with url_for)
+            if (this.onclick && this.onclick.toString().includes('profile')) {
+                return; // Let the onclick handler do its job
+            }
+
+            // Update active nav item
+            navItems.forEach(nav => nav.classList.remove('active'));
+            this.classList.add('active');
+
+            // Update main content title
+            const title = this.textContent.trim();
+            document.querySelector('.content-title').textContent = title;
+
+            // Show corresponding section content
+            const sectionId = this.dataset.section + '-section';
+            sectionContents.forEach(section => {
+                section.classList.remove('active');
+            });
+            const activeSection = document.getElementById(sectionId);
+            if (activeSection) {
+                activeSection.classList.add('active');
+            }
+        });
+    });
+</script>
+{% endblock %}

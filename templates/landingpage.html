@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}CINEMAWATCH - Movie Streaming Platform{% endblock %}
+
+{% block content %}
+<div class="landing-page">
+    <div class="logo">CINEMAWATCH</div>
+    <h1 class="tagline">Lights. Camera. Action.</h1>
+    <p class="description">Your next unforgettable movie night starts here. Book the latest blockbusters and must-watch films instantly with CINEMAWATCH.</p>
+
+    <div class="button-group">
+        <button class="btn btn-signin" id="showLoginBtn">SIGN IN</button>
+        <button class="btn btn-signup" id="showSignupBtn">SIGN UP</button>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Sign In to CINEMAWATCH</h2>
+            <form id="loginForm" method="POST" action="{{ url_for('login') }}">
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-signup">SIGN IN</button>
+            </form>
+            <p class="modal-note">Demo users: john@example.com / password123</p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Create Your Account</h2>
+            <form id="signupForm" method="POST" action="{{ url_for('signup') }}">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn btn-signup">CREATE ACCOUNT</button>
+            </form>
+        </div>
+    </div>
+
+    <p class="register-note">New user? <a href="#" id="registerLink">REGISTER NOW!</a></p>
+
+    <div class="footer">
+        <p>&copy; 2028 CINEMAWATCH. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+{{ super() }}
+<script>
+    // Modal functionality
+    const loginBtn = document.getElementById('showLoginBtn');
+    const signupBtn = document.getElementById('showSignupBtn');
+    const registerLink = document.getElementById('registerLink');
+    const loginModal = document.getElementById('loginModal');
+    const signupModal = document.getElementById('signupModal');
+    const closeButtons = document.querySelectorAll('.close-modal');
+
+    loginBtn.addEventListener('click', () => {
+        loginModal.classList.remove('hidden');
+    });
+
+    signupBtn.addEventListener('click', () => {
+        signupModal.classList.remove('hidden');
+    });
+
+    registerLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        signupModal.classList.remove('hidden');
+    });
+
+    closeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            loginModal.classList.add('hidden');
+            signupModal.classList.add('hidden');
+        });
+    });
+
+    // Close modal when clicking outside
+    window.addEventListener('click', (e) => {
+        if (e.target === loginModal) {
+            loginModal.classList.add('hidden');
+        }
+        if (e.target === signupModal) {
+            signupModal.classList.add('hidden');
+        }
+    });
+</script>
+{% endblock %}

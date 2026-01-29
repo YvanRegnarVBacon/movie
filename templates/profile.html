@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | CINEMAWATCH</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="profile-page">
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <a href="{{ url_for('dashboard') }}" class="dashboard-logo">CINEMAWATCH</a>
+
+        <div class="header-search">
+            <div class="search-container">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" class="search-input" placeholder="Search movies, actors, directors...">
+                <button class="search-btn">Q</button>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <a href="{{ url_for('landingpage') }}" class="back-to-landing">
+                <i class="fas fa-home"></i>
+                Back to Home
+            </a>
+
+            <div class="user-info">
+                <div class="user-avatar">{{ user.avatar }}</div>
+                <span class="username">{{ user.username }}</span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="nav-section">
+                <h3 class="nav-title">Movies</h3>
+                <ul class="nav-list">
+                    <li class="nav-item" onclick="location.href='{{ url_for('dashboard') }}'">
+                        <i class="fas fa-film"></i>
+                        <span>MOVIES</span>
+                    </li>
+                    <li class="nav-item active">
+                        <i class="fas fa-user"></i>
+                        <span>PROFILE</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-title">Account</h3>
+                <ul class="nav-list">
+                    <li class="nav-item" data-section="lists">
+                        <i class="fas fa-list"></i>
+                        <span>LISTS/MOVIES</span>
+                    </li>
+                    <li class="nav-item" data-section="favorites">
+                        <i class="fas fa-heart"></i>
+                        <span>FAVORITES</span>
+                    </li>
+                    <li class="nav-item" data-section="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>NOTIFICATIONS</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-section">
+                <h3 class="nav-title">System</h3>
+                <ul class="nav-list">
+                    <li class="nav-item" data-section="history">
+                        <i class="fas fa-history"></i>
+                        <span>HISTORY</span>
+                    </li>
+                    <li class="nav-item" data-section="purchases">
+                        <i class="fas fa-ticket-alt"></i>
+                        <span>PURCHASES</span>
+                    </li>
+                    <li class="nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>SETTINGS</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Quick Access Buttons -->
+            <div class="quick-buttons">
+                <button class="quick-btn now-showing-btn" onclick="location.href='{{ url_for('dashboard') }}'">
+                    <i class="fas fa-play-circle"></i>
+                    NOW SHOWING
+                </button>
+                <button class="quick-btn to-be-released-btn">
+                    <i class="fas fa-calendar-alt"></i>
+                    TO BE RELEASED
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Profile Header -->
+            <div class="profile-main-header">
+                <div class="profile-header-left">
+                    <h1 class="content-title">Your Profile</h1>
+                    <p class="profile-subtitle">Manage your account and movie preferences</p>
+                </div>
+                <div class="profile-header-right">
+                    <div class="profile-stats-summary">
+                        <div class="stat-item">
+                            <span class="stat-number">{{ stats.movies_watched }}</span>
+                            <span class="stat-label">Movies</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ stats.favorites }}</span>
+                            <span class="stat-label">Favorites</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">{{ stats.watchlists }}</span>
+                            <span class="stat-label">Lists</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Content Grid -->
+            <div class="profile-grid">
+                <!-- Left Column: User Info -->
+                <div class="profile-left-column">
+                    <!-- User Card -->
+                    <div class="profile-user-card">
+                        <div class="user-avatar-large">
+                            <div class="avatar-circle">{{ user.avatar }}</div>
+                            <div class="avatar-status"></div>
+                        </div>
+
+                        <div class="user-info-main">
+                            <h2 class="user-name">{{ user.name }}</h2>
+                            <p class="user-username">@{{ user.username }}</p>
+                            <div class="user-tier-badge">
+                                <i class="fas fa-crown"></i>
+                                {{ user.account_tier }} Member
+                            </div>
+                        </div>
+
+                        <div class="user-details">
+                            <div class="detail-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>{{ user.email }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Member since {{ user.member_since }}</span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>{{ user.watch_time }} watched</span>
+                            </div>
+                        </div>
+
+                        <div class="user-actions">
+                            <button class="action-btn edit-profile-btn">
+                                <i class="fas fa-edit"></i>
+                                Edit Profile
+                            </button>
+                            <button class="action-btn change-photo-btn">
+                                <i class="fas fa-camera"></i>
+                                Change Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="quick-stats-card">
+                        <h3 class="stats-title">Activity Overview</h3>
+                        <div class="stats-grid-small">
+                            <div class="stat-small">
+                                <div class="stat-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number-small">{{ stats.movies_watched }}</span>
+                                    <span class="stat-label-small">Watched</span>
+                                </div>
+                            </div>
+                            <div class="stat-small">
+                                <div class="stat-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number-small">{{ stats.reviews_posted }}</span>
+                                    <span class="stat-label-small">Reviews</span>
+                                </div>
+                            </div>
+                            <div class="stat-small">
+                                <div class="stat-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number-small">{{ stats.favorites }}</span>
+                                    <span class="stat-label-small">Favorites</span>
+                                </div>
+                            </div>
+                            <div class="stat-small">
+                                <div class="stat-icon">
+                                    <i class="fas fa-list"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-number-small">{{ stats.watchlists }}</span>
+                                    <span class="stat-label-small">Lists</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Content Sections -->
+                <div class="profile-right-column">
+                    <!-- Content Navigation Tabs -->
+                    <div class="content-tabs">
+                        <button class="tab-btn active" data-tab="history">
+                            <i class="fas fa-history"></i>
+                            History
+                        </button>
+                        <button class="tab-btn" data-tab="favorites">
+                            <i class="fas fa-heart"></i>
+                            Favorites
+                        </button>
+                        <button class="tab-btn" data-tab="lists">
+                            <i class="fas fa-list"></i>
+                            Lists/Movies
+                        </button>
+                        <button class="tab-btn" data-tab="purchases">
+                            <i class="fas fa-ticket-alt"></i>
+                            Purchases
+                        </button>
+                    </div>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content active" id="history-tab">
+                        <!-- History Section -->
+                        <div class="content-section">
+                            <div class="section-header">
+                                <h2 class="section-title">
+                                    <i class="fas fa-history"></i>
+                                    Recent Watch History
+                                </h2>
+                                <div class="section-actions">
+                                    <select class="filter-select">
+                                        <option>This Week</option>
+                                        <option>Last Month</option>
+                                        <option>All Time</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="history-list">
+                                {% for movie in history %}
+                                <div class="history-item">
+                                    <div class="history-poster">
+                                        <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+                                        <div class="history-overlay">
+                                            <button class="play-btn">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="history-details">
+                                        <h3 class="history-title">{{ movie.title }}</h3>
+                                        <div class="history-meta">
+                                            <span class="history-genre">{{ movie.genre }}</span>
+                                            <span class="history-duration">{{ movie.duration }}</span>
+                                            <span class="history-rating">
+                                                <i class="fas fa-star"></i>
+                                                {{ movie.rating }}
+                                            </span>
+                                        </div>
+                                        <p class="history-description">{{ movie.description[:100] }}...</p>
+                                        <div class="history-footer">
+                                            <span class="history-time">
+                                                <i class="far fa-clock"></i>
+                                                {{ movie.watched_at }}
+                                            </span>
+                                            <div class="history-actions">
+                                                {% if movie.reviewed %}
+                                                <span class="reviewed-badge">
+                                                    <i class="fas fa-check"></i>
+                                                    Reviewed
+                                                </span>
+                                                {% else %}
+                                                <button class="review-btn">
+                                                    <i class="far fa-edit"></i>
+                                                    Review
+                                                </button>
+                                                {% endif %}
+                                                <button class="favorite-btn">
+                                                    <i class="far fa-heart"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+
+                                {% if history|length == 0 %}
+                                <div class="empty-state">
+                                    <i class="fas fa-film empty-icon"></i>
+                                    <h3>No Watch History</h3>
+                                    <p>Start watching movies to see your history here</p>
+                                    <button class="browse-btn" onclick="location.href='{{ url_for('dashboard') }}'">
+                                        Browse Movies
+                                    </button>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorites Tab (Hidden by default) -->
+                    <div class="tab-content" id="favorites-tab">
+                        <div class="content-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-heart"></i>
+                                Your Favorites
+                            </h2>
+                            <div class="empty-state">
+                                <i class="fas fa-heart empty-icon"></i>
+                                <h3>No Favorites Yet</h3>
+                                <p>Add movies to your favorites to see them here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lists Tab (Hidden by default) -->
+                    <div class="tab-content" id="lists-tab">
+                        <div class="content-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-list"></i>
+                                Your Lists
+                            </h2>
+                            <div class="empty-state">
+                                <i class="fas fa-list empty-icon"></i>
+                                <h3>No Lists Created</h3>
+                                <p>Create custom lists of movies to organize your watchlist</p>
+                                <button class="create-list-btn">
+                                    <i class="fas fa-plus"></i>
+                                    Create New List
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Purchases Tab (Hidden by default) -->
+                    <div class="tab-content" id="purchases-tab">
+                        <div class="content-section">
+                            <h2 class="section-title">
+                                <i class="fas fa-ticket-alt"></i>
+                                Purchase History
+                            </h2>
+                            <div class="empty-state">
+                                <i class="fas fa-shopping-bag empty-icon"></i>
+                                <h3>No Purchases Yet</h3>
+                                <p>Your movie purchases will appear here</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="activity-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-line"></i>
+                            Recent Activity
+                        </h2>
+
+                        <div class="activity-feed">
+                            {% for activity in activities %}
+                            <div class="activity-item">
+                                <div class="activity-icon">
+                                    {% if activity.type == 'rating' %}
+                                    <i class="fas fa-star"></i>
+                                    {% elif activity.type == 'favorite' %}
+                                    <i class="fas fa-heart"></i>
+                                    {% elif activity.type == 'list' %}
+                                    <i class="fas fa-list"></i>
+                                    {% else %}
+                                    <i class="fas fa-check-circle"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="activity-content">
+                                    <p class="activity-text">
+                                        {% if activity.type == 'rating' %}
+                                        You rated <strong>"{{ activity.movie }}"</strong> {{ activity.stars }} stars
+                                        {% elif activity.type == 'favorite' %}
+                                        Added <strong>"{{ activity.movie }}"</strong> to favorites
+                                        {% elif activity.type == 'list' %}
+                                        Created new list: <strong>"{{ activity.list_name }}"</strong>
+                                        {% endif %}
+                                    </p>
+                                    <span class="activity-time">{{ activity.time }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <style>
+        /* Profile Page Specific Styles */
+        .profile-page {
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+        }
+
+        /* Header with Search */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2.5rem;
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .header-search {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 2rem;
+        }
+
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #e0e0e0;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #8a785d;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .search-btn {
+            position: absolute;
+            right: 5px;
+            padding: 0.4rem 0.8rem;
+            background: rgba(138, 120, 93, 0.2);
+            border: 1px solid #8a785d;
+            border-radius: 4px;
+            color: #b8a988;
+            font-size: 0.8rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: rgba(138, 120, 93, 0.3);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        /* Profile Main Header */
+        .profile-main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .profile-header-left {
+            flex: 1;
+        }
+
+        .profile-header-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-stats-summary {
+            display: flex;
+            gap: 2rem;
+            background: rgba(26, 26, 46, 0.6);
+            padding: 1.2rem 1.8rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .stat-item .stat-number {
+            font-size: 2rem;
+            color: #b8a988;
+            font-weight: 300;
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .stat-item .stat-label {
+            color: #888;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Profile Grid Layout */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 2rem;
+        }
+
+        /* Left Column */
+        .profile-left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* User Card */
+        .profile-user-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(36, 36, 62, 0.8) 100%);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-user-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8a785d, #b8a988, #8a785d);
+        }
+
+        .user-avatar-large {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .avatar-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2d2d3d 0%, #3a3a4d 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #d4d4d4;
+            border: 4px solid rgba(138, 120, 93, 0.3);
+            font-weight: 500;
+        }
+
+        .avatar-status {
+            position: absolute;
+            bottom: 10px;
+            right: calc(50% - 60px);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #4caf50;
+            border: 3px solid #1a1a2e;
+        }
+
+        .user-info-main {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-name {
+            font-size: 1.8rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .user-username {
+            color: #b8a988;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-tier-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(138, 120, 93, 0.1);
+            border: 1px solid #8a785d;
+            border-radius: 20px;
+            color: #b8a988;
+            font-size: 0.9rem;
+        }
+
+        .user-details {
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            color: #b0b0b0;
+        }
+
+        .detail-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-item i {
+            width: 20px;
+            color: #8a785d;
+        }
+
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            color: #b0b0b0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(138, 120, 93, 0.1);
+            border-color: #8a785d;
+            color: #d4d4d4;
+        }
+
+        .edit-profile-btn {
+            background: rgba(138, 120, 93, 0.1);
+            border-color: #8a785d;
+            color: #b8a988;
+        }
+
+        /* Quick Stats Card */
+        .quick-stats-card {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(36, 36, 62, 0.8) 100%);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stats-title {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .stats-grid-small {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.2rem;
+        }
+
+        .stat-small {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+        }
+
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(138, 120, 93, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8a988;
+            font-size: 1.2rem;
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-number-small {
+            display: block;
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            font-weight: 500;
+        }
+
+        .stat-label-small {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Right Column */
+        .profile-right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Content Tabs */
+        .content-tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(26, 26, 46, 0.6);
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 0.8rem 1.2rem;
+            background: transparent;
+            border: none;
+            border-radius: 6px;
+            color: #b0b0b0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: #d4d4d4;
+        }
+
+        .tab-btn.active {
+            background: rgba(138, 120, 93, 0.15);
+            color: #b8a988;
+            border: 1px solid rgba(138, 120, 93, 0.3);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Sections */
+        .content-section {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8) 0%, rgba(36, 36, 62, 0.8) 100%);
+            border-radius: 12px;
+            padding: 1.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: #e0e0e0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        /* History List */
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .history-item {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .history-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(138, 120, 93, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .history-poster {
+            position: relative;
+            width: 100px;
+            height: 150px;
+            border-radius: 6px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .history-poster img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .history-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .history-item:hover .history-overlay {
+            opacity: 1;
+        }
+
+        .play-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(138, 120, 93, 0.8);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .play-btn:hover {
+            background: #b8a988;
+            transform: scale(1.1);
+        }
+
+        .history-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .history-title {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .history-meta {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #a0a0a0;
+            font-size: 0.9rem;
+        }
+
+        .history-rating {
+            color: #b8a988;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .history-description {
+            color: #b0b0b0;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .history-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .history-time {
+            color: #888;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .review-btn, .favorite-btn, .reviewed-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .review-btn {
+            background: rgba(138, 120, 93, 0.1);
+            border: 1px solid #8a785d;
+            color: #b8a988;
+        }
+
+        .review-btn:hover {
+            background: rgba(138, 120, 93, 0.2);
+        }
+
+        .favorite-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+        }
+
+        .favorite-btn:hover {
+            border-color: #e74c3c;
+            color: #e74c3c;
+        }
+
+        .reviewed-badge {
+            background: rgba(76, 175, 80, 0.1);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            color: #4caf50;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: #888;
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+
+        .empty-state h3 {
+            color: #b0b0b0;
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+        }
+
+        .browse-btn, .create-list-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background: rgba(138, 120, 93, 0.1);
+            border: 1px solid #8a785d;
+            border-radius: 6px;
+            color: #b8a988;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .browse-btn:hover, .create-list-btn:hover {
+            background: rgba(138, 120, 93, 0.2);
+        }
+
+        /* Activity Feed */
+        .activity-feed {
+            margin-top: 1rem;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: rgba(138, 120, 93, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #b8a988;
+            font-size: 1.2rem;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            color: #e0e0e0;
+            margin-bottom: 0.3rem;
+            font-size: 0.95rem;
+        }
+
+        .activity-time {
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        /* Quick Buttons in Sidebar */
+        .quick-buttons {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .quick-btn {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            transition: all
